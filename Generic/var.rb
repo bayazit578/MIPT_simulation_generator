@@ -7,16 +7,12 @@ module SimInfra
         def initialize(scope, name, type)
             @scope = scope; @name = name; @type = type;
         end
-        # Syntax "var[]=value" is used to assign variable
-        # it's similar to "var[hi:lo]=value" for partial assignment
         def []=(other); @scope.stmt(:let, [self, other]); end
-        # dumps states and disables @scope dump
         def inspect; "#{@name}:#{@type} (#{@scope.object_id})"; end
     end
 end
 
 module SimInfra
-    # constant resolution (type check, initialization of constant type/value)
     class Constant
         attr_reader :scope, :name, :type, :value
         def initialize(scope, name, value);
@@ -30,5 +26,8 @@ module SimInfra
     class Var
         def+(other); @scope.add(self, other); end
         def-(other); @scope.sub(self, other); end
+        def&(other); @scope.bit_and(self, other); end
+        def|(other); @scope.bit_or(self, other); end
+        def<<(other); @scope.shl(self, other); end
     end
 end
